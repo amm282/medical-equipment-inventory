@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Maintenance Record</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f4f6f8;
+        }
+
+        h1 {
+            color: #243447;
+        }
+
+        form {
+            background-color: white;
+            padding: 20px;
+            max-width: 500px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #243447;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Edit Maintenance Record</h1>
+
+    <!-- Display the equipment information -->
+    <h3>
+        {{ record[1] }} - {{ record[2] }} {{ record[3] }}
+    </h3>
+
+    <!-- Form for updating maintenance information -->
+    <form method="POST">
+
+        <label>Issue Description:</label>
+        <textarea name="issue_description" rows="3" required>{{ record[4] }}</textarea>
+
+        <label>Date Reported:</label>
+        <input type="date" name="date_reported"
+               value="{{ record[5] }}" required>
+
+        <label>Maintenance Status:</label>
+        <select name="maintenance_status">
+            <option value="Open"
+                {% if record[6] == 'Open' %}selected{% endif %}>
+                Open
+            </option>
+
+            <option value="In Progress"
+                {% if record[6] == 'In Progress' %}selected{% endif %}>
+                In Progress
+            </option>
+
+            <option value="Resolved"
+                {% if record[6] == 'Resolved' %}selected{% endif %}>
+                Resolved
+            </option>
+        </select>
+
+        <label>Repair Cost ($):</label>
+        <input type="number" name="repair_cost"
+               step="0.01" min="0"
+               value="{{ record[7] if record[7] is not none else '' }}">
+
+        <label>Resolution Notes:</label>
+        <textarea name="resolution_notes" rows="3">{{ record[8] if record[8] else '' }}</textarea>
+
+        <button type="submit">Save Changes</button>
+
+    </form>
+
+    <p>
+        <a href="{{ url_for('maintenance') }}">Back to Maintenance Records</a>
+    </p>
+
+</body>
+</html>
